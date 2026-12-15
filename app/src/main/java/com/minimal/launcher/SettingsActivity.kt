@@ -160,20 +160,6 @@ class SettingsActivity : AppCompatActivity() {
         pageRow(PAGE_CALM)
         row(str(R.string.gestures), { "→" }) { startActivity(Intent(this, GesturesActivity::class.java)) }
         row(str(R.string.long_press_menu), { "→" }) { showLongPressMenu() }
-        // The optional plugin: its menu when it's installed, otherwise what it adds and where to get it
-        val extendedRow = row(str(R.string.want_more_features), { if (Extended.updateAvailable(this)) str(R.string.plugin_update_available) else "→" }) {
-            if (Extended.available(this)) { showExtendedMenu(); return@row }
-            MinimalDialog.confirm(this, title = str(R.string.minimalsf_extended),
-                message = str(R.string.install_the_minimalsf_extended_plugin),
-                // ↗: opens a website
-                negativeText = str(R.string.close), positiveText = str(R.string.get_it),
-                onPositive = { openReleases() })
-        }
-        updaters += {
-            extendedRow.findViewById<TextView>(R.id.rowLabel).text =
-                if (Extended.available(this)) str(R.string.extended_menu) else str(R.string.want_more_features)
-        }
-
         findViewById<View>(R.id.creditsGroup).visibility = View.VISIBLE
         findViewById<TextView>(R.id.versionText).text = str(R.string.minimalsf_v) + try {
             packageManager.getPackageInfo(packageName, 0).versionName
@@ -585,7 +571,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     companion object {
-        private const val REPO_URL = "https://github.com/DHIRAJ-J-S/MinimalSF_Launcher"
+        private const val REPO_URL = "https://github.com/jcherrerosl/MinimalSF_Launcher"
         // Icons for MinimalSF's own long press entries in the extended menu, the same as in that menu,
         // and for the "actions in the main menu" page
         private val MOVED_TO_LAUNCHER = setOf("long_press", "hide_search", "colour_icons", "auto_launch")
