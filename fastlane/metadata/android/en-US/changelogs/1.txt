@@ -1,0 +1,6 @@
+First Calm Launcher release, based on MinimalSF 1.3.4.
+- Distracting apps: a breathing pause before they open, grey icons
+- Breathe: a minute of guided breathing on any gesture
+- Widgets panel on swipe left
+- Coloured icons and an A-Z wave scrubber in all apps
+- Quieter defaults: keyboard down, no auto-launch

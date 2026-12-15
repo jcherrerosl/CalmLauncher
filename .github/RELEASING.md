@@ -6,8 +6,7 @@ Ordinary commits never release anything. A commit on `main` releases only when i
 
 1. In `app/build.gradle`, set `versionName` to the new version and raise `versionCode`.
 2. Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (500 characters at most). This is what F-Droid shows.
-3. In `Extended.kt`, check `LATEST_VERSION_CODE` is the newest MinimalSF Extended `versionCode`. MinimalSF has no internet, so this is how it tells people their plugin is out of date.
-4. Commit with the version first and your release notes in the body, then push:
+3. Commit with the version first and your release notes in the body, then push:
 
 ```
 v1.4: Short title of the release
@@ -19,7 +18,7 @@ They appear on the GitHub release exactly as written.
 - Fixed that
 ```
 
-That creates the release **v1.4 - Short title of the release**, with those notes and `MinimalSF_v1.4.apk` attached. The `v1.4` tag is created at the same time.
+That creates the release **v1.4 - Short title of the release**, with those notes and `CalmLauncher_v1.4.apk` attached. The `v1.4` tag is created at the same time.
 
 ## What counts as a release commit
 
@@ -39,15 +38,15 @@ The run fails, and no tag or release is created, if:
 - the version in the commit doesn't match `versionName`
 - `versionCode` isn't higher than the previous release's
 - a signing secret is missing
-- the APK isn't signed with the certificate F-Droid expects
+- the APK isn't signed with Calm Launcher's release key
 
 Fix the cause and push a new release commit. If the version already has a tag, the run does nothing, so a version can't be published twice.
 
-## F-Droid
+## Installing and updating
 
-There's nothing separate to trigger. F-Droid watches this repository for new `v…` tags and builds them from source. It publishes only if its build matches `MinimalSF_v<version>.apk` from the release, and this usually takes a few days. The store summary and description come from `fastlane/` at the tagged commit.
-
-Keep each line of `full_description.txt` as one block with no line breaks inside lists: F-Droid's site turns every line break into a blank line.
+Releases are signed with Calm Launcher's own key, so each one installs over the last. Install from the
+release page, or add this repository in [Obtainium](https://github.com/ImranR98/Obtainium) to get updates
+automatically. Debug builds (`./gradlew assembleDebug`) install separately, as `…calmlauncher.dev`.
 
 ## Signing secrets
 

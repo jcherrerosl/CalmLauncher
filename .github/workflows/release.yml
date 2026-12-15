@@ -10,8 +10,8 @@ permissions:
   contents: write
 
 env:
-  # The certificate F-Droid accepts for this app (AllowedAPKSigningKeys in its recipe)
-  EXPECTED_CERT_SHA256: 7a0811bbdde638db9419629c1310966781ad509b7c5dac79c9f517ab04d36a90
+  # Calm Launcher's release certificate: an APK signed with any other key is not published
+  EXPECTED_CERT_SHA256: e15123e482aaed9939b75a3603c0edf84d92fe3bf668cda0919b9472ba0bd900
 
 jobs:
   release:
@@ -99,12 +99,12 @@ jobs:
         env:
           VERSION: ${{ steps.find.outputs.version }}
         run: |
-          apk="$RUNNER_TEMP/MinimalSF_v$VERSION.apk"
+          apk="$RUNNER_TEMP/CalmLauncher_v$VERSION.apk"
           cp app/build/outputs/apk/release/app-release.apk "$apk"
           apksigner=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner
           cert=$("$apksigner" verify --print-certs "$apk" | sed -nE 's/.*certificate SHA-256 digest: ([0-9a-f]+).*/\1/p')
           if [ "$cert" != "$EXPECTED_CERT_SHA256" ]; then
-            echo "::error::The APK is signed with $cert, but F-Droid expects $EXPECTED_CERT_SHA256."
+            echo "::error::The APK is signed with $cert, but the release key is $EXPECTED_CERT_SHA256."
             exit 1
           fi
 
@@ -119,5 +119,5 @@ jobs:
           TITLE: ${{ steps.find.outputs.title }}
           SHA: ${{ steps.find.outputs.sha }}
         run: |
-          gh release create "$TAG" "$RUNNER_TEMP/MinimalSF_v$VERSION.apk" \
+          gh release create "$TAG" "$RUNNER_TEMP/CalmLauncher_v$VERSION.apk" \
             --target "$SHA" --title "$TITLE" --notes-file "$RUNNER_TEMP/notes.md"
