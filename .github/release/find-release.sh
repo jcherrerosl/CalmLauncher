@@ -30,7 +30,7 @@ for sha in $commits; do
 
     # The notes are the commit body, without trailers like Co-Authored-By
     git log -1 --format=%b "$sha" \
-        | grep -viE '^(co-authored-by|signed-off-by):' \
+        | grep -viE '^(co-authored-by|signed-off-by|claude-session):' \
         | sed -e :a -e '/^[[:space:]]*$/{$d;N;ba' -e '}' \
         | sed -e '/./,$!d' > "$notes_file" || true
     [[ -s $notes_file ]] || echo "Release v$version" > "$notes_file"

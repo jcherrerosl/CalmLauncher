@@ -1,0 +1,3 @@
+Settings now show who makes Calm Launcher and the repository address.
+- Settings footer: by jcherrerosl, github.com/jcherrerosl/CalmLauncher
+- The GitHub button opens the renamed repository
