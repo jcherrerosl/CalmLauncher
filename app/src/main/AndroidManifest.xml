@@ -7,11 +7,11 @@
     <!-- MinimalSF Extended (optional plugin): only apps signed with the same key get this. Declared
          here as well as in the plugin, so it's granted whichever app is installed first. -->
     <permission
-        android:name="io.github.dhiraj_j_s.minimalsf.permission.EXTENDED"
+        android:name="${applicationId}.permission.EXTENDED"
         android:protectionLevel="signature"
         android:label="use MinimalSF Extended"
         android:description="@string/extended_permission_desc" />
-    <uses-permission android:name="io.github.dhiraj_j_s.minimalsf.permission.EXTENDED" />
+    <uses-permission android:name="${applicationId}.permission.EXTENDED" />
 
     <queries>
         <!-- The optional MinimalSF Extended plugin -->
@@ -71,6 +71,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Widgets panel (swipe left on the home screen by default) -->
+        <activity
+            android:name=".WidgetsActivity"
+            android:theme="@style/LauncherTheme"
+            android:excludeFromRecents="true"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
+            android:exported="false" />
 
         <activity
             android:name=".GesturesActivity"

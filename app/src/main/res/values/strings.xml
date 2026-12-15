@@ -218,4 +218,17 @@
     <string name="important">important</string>
     <string name="close_tip">[✕ close]</string>
     <string name="action_needs_root">%1$s · needs root</string>
+    <!-- Widgets panel -->
+    <string name="widgets">widgets</string>
+    <string name="add_widget">+ add</string>
+    <string name="no_widgets_yet">no widgets yet.\n\ntap + add to place one here.\nswipe right or press back to go home.</string>
+    <string name="pick_app_widgets">pick an app</string>
+    <string name="n_widgets">%1$d widgets</string>
+    <string name="no_widgets_installed">no app on this phone offers widgets</string>
+    <string name="widget_taller">taller</string>
+    <string name="widget_shorter">shorter</string>
+    <string name="widget_move_up">move up</string>
+    <string name="widget_move_down">move down</string>
+    <string name="widget_remove">remove</string>
+    <string name="widget_couldnt_add">couldn\'t add that widget</string>
 </resources>

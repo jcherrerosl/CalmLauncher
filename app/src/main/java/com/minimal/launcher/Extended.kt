@@ -15,7 +15,8 @@ import android.net.Uri
 object Extended {
     const val PACKAGE = "io.github.dhiraj_j_s.minimalsf.extended"
     private const val ACTION = "io.github.dhiraj_j_s.minimalsf.extended.ACTION"
-    private const val PERMISSION = "io.github.dhiraj_j_s.minimalsf.permission.EXTENDED"
+    // Named after our own package (manifest: ${applicationId}.permission.EXTENDED), so a fork with another
+    // package id can be installed next to MinimalSF without the two declaring the same permission
 
     private val ACTIONS_URI = Uri.parse("content://io.github.dhiraj_j_s.minimalsf.extended.actions/actions")
     private val SETTINGS_URI = Uri.parse("content://io.github.dhiraj_j_s.minimalsf.extended.actions/settings")
@@ -140,7 +141,7 @@ object Extended {
      * pressed and fill this menu. With a different key it's simply ignored.
      */
     fun available(c: Context): Boolean {
-        if (c.checkSelfPermission(PERMISSION) != PackageManager.PERMISSION_GRANTED) return false
+        if (c.checkSelfPermission(c.packageName + ".permission.EXTENDED") != PackageManager.PERMISSION_GRANTED) return false
         return try {
             c.packageManager.getPackageInfo(PACKAGE, 0)
             c.packageManager.checkSignatures(c.packageName, PACKAGE) == PackageManager.SIGNATURE_MATCH

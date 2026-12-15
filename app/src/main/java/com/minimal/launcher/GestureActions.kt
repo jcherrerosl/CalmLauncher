@@ -25,7 +25,7 @@ import android.widget.Toast
 /**
  * Everything a gesture can do. Actions are stored as short codes in Prefs:
  *   ""                              nothing
- *   "lock", "notifications", ...    built-in actions (constants below)
+ *   "lock", "widgets", ...          built-in actions (constants below)
  *   "app:<pkg>"                     open an app (a bare package name is read the same way, from v1.1)
  *   "call:<number>|<name>"          call a contact
  *   "shortcut:<pkg>|<id>|<label>"   an app shortcut (built-in, or pinned to us e.g. by Activity Launcher)
@@ -42,6 +42,7 @@ object GestureActions {
     const val PLAY_PAUSE = "media_play_pause"
     const val NEXT_TRACK = "media_next"
     const val SETTINGS = "minimalsf_settings"
+    const val WIDGETS = "widgets"
 
     /** Things only the home screen can do. */
     interface Host {
@@ -70,6 +71,7 @@ object GestureActions {
         code == PLAY_PAUSE -> str(R.string.play_pause)
         code == NEXT_TRACK -> str(R.string.next_track)
         code == SETTINGS -> str(R.string.minimalsf_settings)
+        code == WIDGETS -> str(R.string.widgets)
         code.startsWith("call:") -> str(R.string.call, rest(code).substringAfter('|'))
         code.startsWith("shortcut:") -> rest(code).split('|').let { "${AppRepository.labelFor(ctx, it[0])} · ${it.getOrElse(2) { "shortcut" }}" }
         code.startsWith("activity:") -> rest(code).let {
@@ -90,6 +92,7 @@ object GestureActions {
         code == PLAY_PAUSE -> R.drawable.ic_play
         code == NEXT_TRACK -> R.drawable.ic_next
         code == SETTINGS -> R.drawable.ic_settings
+        code == WIDGETS -> R.drawable.ic_widgets
         code.startsWith("call:") -> R.drawable.ic_call
         code.startsWith("shortcut:") -> R.drawable.ic_shortcut
         code.startsWith("activity:") -> R.drawable.ic_activity
@@ -109,6 +112,7 @@ object GestureActions {
             code == PLAY_PAUSE -> mediaKey(activity, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
             code == NEXT_TRACK -> mediaKey(activity, KeyEvent.KEYCODE_MEDIA_NEXT)
             code == SETTINGS -> start(activity, Intent(activity, SettingsActivity::class.java))
+            code == WIDGETS -> WidgetsActivity.open(activity)
             code.startsWith("call:") -> callNumber(activity, rest(code).substringBefore('|'))
             code.startsWith("shortcut:") -> rest(code).split('|').let { p ->
                 if (!AppShortcuts.start(activity, p[0], p.getOrElse(1) { "" }, source))

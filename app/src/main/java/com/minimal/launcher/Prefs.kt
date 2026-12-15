@@ -140,11 +140,39 @@ object Prefs {
     private fun defaultGesture(g: Gesture) = when (g) {
         Gesture.DOUBLE_TAP -> GestureActions.LOCK
         Gesture.SWIPE_DOWN -> GestureActions.NOTIFICATIONS
+        Gesture.SWIPE_LEFT -> GestureActions.WIDGETS
         else -> ""
     }
 
     fun gesture(c: Context, g: Gesture): String = p(c).getString(g.key, defaultGesture(g)) ?: ""
     fun setGesture(c: Context, g: Gesture, v: String) { p(c).edit().putString(g.key, v).apply() }
+
+    // --- Widgets panel: widget ids in order, and a height (dp) per widget ---
+    fun widgetIds(c: Context): List<Int> =
+        (p(c).getString("widget_ids", "") ?: "").split(',').mapNotNull { it.toIntOrNull() }
+
+    private fun setWidgetIds(c: Context, ids: List<Int>) { p(c).edit().putString("widget_ids", ids.joinToString(",")).apply() }
+
+    fun addWidget(c: Context, id: Int) { setWidgetIds(c, widgetIds(c).filterNot { it == id } + id) }
+
+    fun removeWidget(c: Context, id: Int) {
+        setWidgetIds(c, widgetIds(c).filterNot { it == id })
+        p(c).edit().remove("widget_h_$id").apply()
+    }
+
+    /** Moves widget [id] one place up (-1) or down (1). */
+    fun moveWidget(c: Context, id: Int, by: Int) {
+        val ids = widgetIds(c).toMutableList()
+        val i = ids.indexOf(id)
+        val j = i + by
+        if (i < 0 || j !in ids.indices) return
+        ids[i] = ids[j]; ids[j] = id
+        setWidgetIds(c, ids)
+    }
+
+    /** Height in dp, or 0 for the widget's own default. */
+    fun widgetHeight(c: Context, id: Int) = p(c).getInt("widget_h_$id", 0)
+    fun setWidgetHeight(c: Context, id: Int, dp: Int) { p(c).edit().putInt("widget_h_$id", dp).apply() }
 
     // --- Shortcuts other apps pinned to us ("add to home screen", Activity Launcher): "pkg|id|label" ---
     private const val PINNED_KEY = "pinned_shortcuts"

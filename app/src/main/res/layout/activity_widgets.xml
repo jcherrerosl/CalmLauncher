@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetsRoot"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg" android:fitsSystemWindows="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="20dp" android:paddingVertical="16dp">
+        <TextView android:id="@+id/backBtn" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/back" android:textColor="@color/grey_dim" android:textSize="13sp" android:fontFamily="monospace"
+            android:clickable="true" android:focusable="true" android:background="@drawable/ripple_borderless"
+            android:paddingVertical="8dp" android:paddingEnd="16dp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="@string/widgets" android:textColor="@color/fg" android:textSize="16sp" android:fontFamily="monospace" />
+        <TextView android:id="@+id/addWidgetBtn" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/add_widget" android:textColor="@color/fg" android:textSize="13sp" android:fontFamily="monospace"
+            android:clickable="true" android:focusable="true" android:background="@drawable/ripple_borderless"
+            android:paddingVertical="8dp" android:paddingStart="16dp" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/grey_border" />
+
+    <ScrollView android:id="@+id/widgetsScroll"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:overScrollMode="ifContentScrolls">
+        <LinearLayout android:id="@+id/widgetsList"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="12dp" android:paddingVertical="8dp" />
+    </ScrollView>
+
+    <TextView android:id="@+id/widgetsEmpty"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center" android:paddingHorizontal="32dp"
+        android:lineSpacingMultiplier="1.4" android:visibility="gone"
+        android:text="@string/no_widgets_yet"
+        android:textColor="@color/grey_mid" android:textSize="12sp" android:fontFamily="monospace" />
+</LinearLayout>

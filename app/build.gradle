@@ -22,6 +22,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Test builds install next to the release one
+            applicationIdSuffix ".dev"
+            versionNameSuffix "-dev"
+        }
         release {
             minifyEnabled true
             shrinkResources true
