@@ -242,6 +242,12 @@ class LauncherActivity : AppCompatActivity(), GestureActions.Host {
             override fun onLongPress(e: MotionEvent) {
                 if (gesturesAllowed() && isEmptySpace(e)) runGesture(Prefs.Gesture.LONG_PRESS)
             }
+            // A tap on empty space puts the keyboard away, to see the whole screen (todo list, wallpaper).
+            // Tap the search bar to bring it back.
+            override fun onSingleTapUp(e: MotionEvent): Boolean {
+                if (isEmptySpace(e)) hideKeyboard()
+                return false
+            }
         })
 
         adapter = AppAdapter(

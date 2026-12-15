@@ -67,7 +67,7 @@ object Prefs {
     fun setColourIcons(c: Context, v: Boolean) { p(c).edit().putBoolean("colour_icons", v).apply() }
     fun hideEmptySearch(c: Context) = moved(c, "hide_empty_search", "hide_search", false)
     fun setHideEmptySearch(c: Context, v: Boolean) { p(c).edit().putBoolean("hide_empty_search", v).apply() }
-    fun autoLaunchSingle(c: Context) = moved(c, "auto_launch_single", "auto_launch", true)
+    fun autoLaunchSingle(c: Context) = moved(c, "auto_launch_single", "auto_launch", false)
     fun setAutoLaunchSingle(c: Context, v: Boolean) { p(c).edit().putBoolean("auto_launch_single", v).apply() }
 
     /** MinimalSF's own long press entries: "menu_shortcuts", "menu_app_info", "menu_uninstall", "menu_keyword", "menu_hide". */
