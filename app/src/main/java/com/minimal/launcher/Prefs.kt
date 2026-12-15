@@ -103,7 +103,7 @@ object Prefs {
     fun navStyle(c: Context): String = p(c).getString("nav_style", "both") ?: "both"
     fun setNavStyle(c: Context, v: String) { p(c).edit().putString("nav_style", v).apply() }
 
-    fun autoKeyboard(c: Context) = p(c).getBoolean("auto_keyboard", true)
+    fun autoKeyboard(c: Context) = p(c).getBoolean("auto_keyboard", false)
     fun setAutoKeyboard(c: Context, v: Boolean) { p(c).edit().putBoolean("auto_keyboard", v).apply() }
 
     // All apps view: a list, or a grid (the size is kept while the list is selected)
