@@ -571,7 +571,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     companion object {
-        private const val REPO_URL = "https://github.com/jcherrerosl/MinimalSF_Launcher"
+        private const val REPO_URL = "https://github.com/jcherrerosl/CalmLauncher"
         // Icons for MinimalSF's own long press entries in the extended menu, the same as in that menu,
         // and for the "actions in the main menu" page
         private val MOVED_TO_LAUNCHER = setOf("long_press", "hide_search", "colour_icons", "auto_launch")
