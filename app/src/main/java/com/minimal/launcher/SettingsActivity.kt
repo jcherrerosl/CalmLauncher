@@ -64,6 +64,7 @@ class SettingsActivity : AppCompatActivity() {
             PAGE_HOME -> { addHomeRows(); addButtonRows() }
             PAGE_LOOK -> addLookRows()
             PAGE_ALL_APPS -> addAllAppsRows()
+            PAGE_CALM -> addCalmRows()
             else -> addMainRows()
         }
     }
@@ -156,6 +157,7 @@ class SettingsActivity : AppCompatActivity() {
         pageRow(PAGE_HOME)
         pageRow(PAGE_SEARCH)
         pageRow(PAGE_ALL_APPS)
+        pageRow(PAGE_CALM)
         row(str(R.string.gestures), { "→" }) { startActivity(Intent(this, GesturesActivity::class.java)) }
         row(str(R.string.long_press_menu), { "→" }) { showLongPressMenu() }
         // The optional plugin: its menu when it's installed, otherwise what it adds and where to get it
@@ -325,6 +327,39 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
         toggle(str(R.string.a_z_scrubber_in_all), { Prefs.showAlphabetScrubber(this) }) { Prefs.setShowAlphabetScrubber(this, it) }
+    }
+
+    private fun addCalmRows() {
+        row(str(R.string.distracting_apps), { "[${Calm.distracting(this).size}]" }) { pickDistracting() }
+        row(str(R.string.pause_before_opening), { "[${Calm.pauseSeconds(this)}s]" }) {
+            val steps = Calm.PAUSE_STEPS
+            MinimalDialog.singleChoice(this, title = str(R.string.pause_before_opening),
+                items = steps.map { "${it}s" }.toTypedArray(), checkedIndex = steps.indexOf(Calm.pauseSeconds(this))) {
+                Calm.setPauseSeconds(this, steps[it]); refresh()
+            }
+        }
+        toggle(str(R.string.pause_longer_each_time), { Calm.pauseGrows(this) }) { Calm.setPauseGrows(this, it) }
+        toggle(str(R.string.grey_distracting_icons), { Calm.greyDistracting(this) }) { Calm.setGreyDistracting(this, it) }
+        row(str(R.string.breathe), { "→" }) { Calm.openBreathe(this) }
+        rows.addView(TextView(this).apply {
+            text = str(R.string.calm_note)
+            setTextColor(getColor(R.color.grey_mid)); textSize = 11f; typeface = android.graphics.Typeface.MONOSPACE
+            setLineSpacing(0f, 1.4f)
+            val p = (20 * resources.displayMetrics.density).toInt()
+            setPadding(p, p, p, p + p / 2)
+        })
+    }
+
+    /** Every app, with an on/off for "distracting". */
+    private fun pickDistracting() {
+        val apps = AppRepository.apps.filter { !it.isShortcut && it.packageName != packageName }
+            .sortedBy { it.label.lowercase() }
+        MinimalDialog.toggleMenu(this, title = str(R.string.distracting_apps), subtitle = str(R.string.distracting_apps_sub),
+            rows = apps.map { app ->
+                MinimalDialog.MenuRow(app.label.lowercase(), drawable = app.icon, isOn = { Calm.isDistracting(this, app.key) }) {
+                    Calm.setDistracting(this, app.key, !Calm.isDistracting(this, app.key)); refresh()
+                }
+            })
     }
 
     private fun addButtonRows() {
@@ -563,5 +598,6 @@ class SettingsActivity : AppCompatActivity() {
         private const val PAGE_HOME = "home screen"
         private const val PAGE_LOOK = "look"
         private const val PAGE_ALL_APPS = "all apps"
+        private const val PAGE_CALM = "calm"
     }
 }

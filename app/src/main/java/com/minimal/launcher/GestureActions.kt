@@ -43,6 +43,7 @@ object GestureActions {
     const val NEXT_TRACK = "media_next"
     const val SETTINGS = "minimalsf_settings"
     const val WIDGETS = "widgets"
+    const val BREATHE = "breathe"
 
     /** Things only the home screen can do. */
     interface Host {
@@ -72,6 +73,7 @@ object GestureActions {
         code == NEXT_TRACK -> str(R.string.next_track)
         code == SETTINGS -> str(R.string.minimalsf_settings)
         code == WIDGETS -> str(R.string.widgets)
+        code == BREATHE -> str(R.string.breathe)
         code.startsWith("call:") -> str(R.string.call, rest(code).substringAfter('|'))
         code.startsWith("shortcut:") -> rest(code).split('|').let { "${AppRepository.labelFor(ctx, it[0])} · ${it.getOrElse(2) { "shortcut" }}" }
         code.startsWith("activity:") -> rest(code).let {
@@ -93,6 +95,7 @@ object GestureActions {
         code == NEXT_TRACK -> R.drawable.ic_next
         code == SETTINGS -> R.drawable.ic_settings
         code == WIDGETS -> R.drawable.ic_widgets
+        code == BREATHE -> R.drawable.ic_breathe
         code.startsWith("call:") -> R.drawable.ic_call
         code.startsWith("shortcut:") -> R.drawable.ic_shortcut
         code.startsWith("activity:") -> R.drawable.ic_activity
@@ -113,6 +116,7 @@ object GestureActions {
             code == NEXT_TRACK -> mediaKey(activity, KeyEvent.KEYCODE_MEDIA_NEXT)
             code == SETTINGS -> start(activity, Intent(activity, SettingsActivity::class.java))
             code == WIDGETS -> WidgetsActivity.open(activity)
+            code == BREATHE -> Calm.openBreathe(activity)
             code.startsWith("call:") -> callNumber(activity, rest(code).substringBefore('|'))
             code.startsWith("shortcut:") -> rest(code).split('|').let { p ->
                 if (!AppShortcuts.start(activity, p[0], p.getOrElse(1) { "" }, source))

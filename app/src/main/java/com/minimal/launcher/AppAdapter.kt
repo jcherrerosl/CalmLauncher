@@ -83,7 +83,7 @@ class AppAdapter(
     override fun onBindViewHolder(holder: VH, position: Int) {
         val app = apps[position]
         holder.icon.setImageDrawable(app.icon)
-        holder.icon.colorFilter = if (colourIcons) null else GRAYSCALE
+        holder.icon.colorFilter = if (colourIcons && app.key !in greyKeys) null else GRAYSCALE
         holder.icon.visibility = if (grid || showIcons) View.VISIBLE else View.GONE
 
         holder.name.typeface = typeface
@@ -140,6 +140,8 @@ class AppAdapter(
         val GRAYSCALE = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
         /** Icons in colour instead of black and white (MinimalSF Extended's "coloured app icons"). */
         var colourIcons = false
+        /** Apps whose icons stay black and white anyway: the distracting ones (settings > calm). */
+        var greyKeys: Set<String> = emptySet()
         /** Soft dark edge on text, while the wallpaper shows behind the list. */
         var textShadow = false
         fun shadow(t: TextView) {

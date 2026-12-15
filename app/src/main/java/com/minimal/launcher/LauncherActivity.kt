@@ -594,8 +594,10 @@ class LauncherActivity : AppCompatActivity(), GestureActions.Host {
     private fun applyExtended() {
         ext = Extended.flags(this)
         val colour = Prefs.colourIcons(this)
-        if (colour != AppAdapter.colourIcons) {
+        val grey = if (Calm.greyDistracting(this)) Calm.distracting(this) else emptySet()
+        if (colour != AppAdapter.colourIcons || grey != AppAdapter.greyKeys) {
             AppAdapter.colourIcons = colour
+            AppAdapter.greyKeys = grey
             @Suppress("NotifyDataSetChanged") adapter.notifyDataSetChanged()
         }
         autoLaunchIcon.colorFilter = if (colour) null else AppAdapter.GRAYSCALE
@@ -1242,6 +1244,7 @@ class LauncherActivity : AppCompatActivity(), GestureActions.Host {
         cancelAutoLaunch()
         if (app.isShortcut) { showShortcutOptions(app); return }
         val isHidden = app.key in Prefs.getHiddenApps(this)
+        val isDistracting = Calm.isDistracting(this, app.key)
         val currentKeyword = Prefs.getKeywords(this)[app.key] ?: ""
 
         // The app's own shortcuts first ("new chat", "navigate home"…), like other launchers show them
@@ -1262,6 +1265,12 @@ class LauncherActivity : AppCompatActivity(), GestureActions.Host {
             // Only with the optional MinimalSF Extended plugin installed, and some of its actions turned on
             if (!Extended.available(this) || !ext.anyAction || (split && rest.isEmpty())) null
             else Entry(str(R.string.extended), R.drawable.ic_extended) { showExtended(app, if (split) rest else null) },
+            Entry(if (isDistracting) str(R.string.not_distracting) else str(R.string.mark_as_distracting), R.drawable.ic_breathe) {
+                Calm.setDistracting(this, app.key, !isDistracting)
+                applyExtended() // greys or un-greys its icon
+                Toast.makeText(this, if (isDistracting) str(R.string.opens_straight_away, app.label.lowercase())
+                    else str(R.string.pauses_before_opening, app.label.lowercase()), Toast.LENGTH_SHORT).show()
+            },
             if (!Prefs.menuShows(this, "menu_hide")) null else Entry(if (isHidden) str(R.string.show_in_search) else str(R.string.hide_from_search), if (isHidden) R.drawable.ic_eye else R.drawable.ic_eye_off) {
                 Prefs.setAppHidden(this, app.key, !isHidden)
                 if (showingAllApps) { adapter.update(AppRepository.apps, "", Prefs.getHiddenApps(this)); updateScrubber() }
@@ -1656,6 +1665,8 @@ class LauncherActivity : AppCompatActivity(), GestureActions.Host {
             handler.postDelayed({ launchCooldown = false }, 600)
             return
         }
+        // Distracting apps (settings > calm): a breathing pause first, then the user decides
+        if (Calm.isDistracting(this, app.key)) { PauseActivity.start(this, app); return }
         // Reveal the app from the icon that was tapped
         val opts = source?.takeIf { it.isShown && it.width > 0 }?.let {
             ActivityOptions.makeClipRevealAnimation(it, 0, 0, it.width, it.height).toBundle()
