@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MinimalSF · type it, it opens</title>
-<meta name="description" content="MinimalSF is a monochrome Android launcher under 1 MB. Type two letters and your app opens. Open source, no ads, no tracking, no internet permission.">
+<title>Calm Launcher · less stimulus, more calm</title>
+<meta name="description" content="Calm Launcher is a minimal, black and white Android launcher for picking up your phone on purpose. A breathing pause before distracting apps, widgets on a swipe, type to launch. Open source, no ads, no tracking, no internet permission.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="assets/icon.png">
-<meta property="og:title" content="MinimalSF · type it, it opens">
-<meta property="og:description" content="A monochrome Android launcher under 1 MB. Type two letters and your app opens. Open source, no internet permission.">
-<meta property="og:image" content="https://dhiraj-j-s.github.io/MinimalSF_Launcher/assets/social.png">
+<meta property="og:title" content="Calm Launcher · less stimulus, more calm">
+<meta property="og:description" content="A minimal, black and white Android launcher for picking up your phone on purpose. Open source, no internet permission.">
+<meta property="og:image" content="https://jcherrerosl.github.io/CalmLauncher/assets/social.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/droid-sans-mono.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,15 +21,15 @@
 <a class="skip" href="#main">skip to content</a>
 
 <header class="nav" id="top">
-  <a class="brand" href="#top" aria-label="MinimalSF home">
+  <a class="brand" href="#top" aria-label="Calm Launcher home">
     <img src="assets/icon.png" alt="" width="28" height="28">
-    <span>MinimalSF</span>
+    <span>Calm Launcher</span>
   </a>
   <nav aria-label="sections">
+    <a href="#calm">calm</a>
     <a href="#search">search</a>
     <a href="#features">features</a>
     <a href="#privacy">privacy</a>
-    <a href="#extended">extended</a>
   </nav>
   <a class="nav-cta" href="#get">get it <span aria-hidden="true">↓</span></a>
 </header>
@@ -40,16 +40,16 @@
 <section class="hero">
   <div class="hero-title">
     <div class="brandrow">
-      <p class="wordmark"><img src="assets/icon.png" alt="" width="64" height="64"><span>MinimalSF</span></p>
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>android launcher · v1.3.4 · open source</p>
+      <p class="wordmark"><img src="assets/icon.png" alt="" width="64" height="64"><span>Calm Launcher</span></p>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>android launcher · v1.0.1 · open source</p>
     </div>
     <h1 class="display">
-      <span class="line">type two letters.</span>
-      <span class="line dim">it's already open<span class="caret" aria-hidden="true"></span></span>
+      <span class="line">pick up your phone.</span>
+      <span class="line dim">on purpose<span class="caret" aria-hidden="true"></span></span>
     </h1>
   </div>
   <div class="hero-copy">
-    <p class="lede">A black and white home screen built for one thing: getting you to your app before you've finished thinking about it. Under 1 MB. No ads, no trackers, not even the internet permission.</p>
+    <p class="lede">A black and white home screen with less stimulus and more calm. Type a few letters to find what you came for, and let the apps that pull you in wait a breath before they open. Under 1 MB. No ads, no trackers, not even the internet permission.</p>
 
     <div class="tryit" id="tryit">
       <div class="tryit-head">
@@ -70,44 +70,75 @@
 
     <div class="hero-ctas">
       <a class="btn primary" href="#get">download <span aria-hidden="true">↓</span></a>
-      <a class="btn" href="https://github.com/DHIRAJ-J-S/MinimalSF_Launcher">source code <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://github.com/jcherrerosl/CalmLauncher">source code <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 
   <div class="hero-phone" aria-hidden="true">
     <div class="phone">
-      <video src="assets/demo.mp4" poster="assets/demo-poster.webp" muted loop playsinline preload="metadata" data-autoplay></video>
+      <img src="assets/shots/01_home.webp" alt="" width="540" height="1200">
     </div>
-    <p class="phone-note">real recording, real phone</p>
+    <p class="phone-note">real screenshot</p>
   </div>
 </section>
 
 <!-- TICKER -->
 <div class="ticker" aria-label="at a glance">
   <div class="ticker-track">
-    <span><b data-count="813">813</b> KB</span><i></i>
+    <span><b data-count="900">900</b> KB</span><i></i>
     <span><b>0</b> trackers</span><i></i>
     <span>no internet permission</span><i></i>
     <span>MIT licensed</span><i></i>
     <span>Android 8+</span><i></i>
-    <span>reproducible build</span><i></i>
-    <span>on F-Droid</span><i></i>
-    <span aria-hidden="true"><b>813</b> KB</span><i></i>
+    <span>breathing pause</span><i></i>
+    <span>on Komi Store</span><i></i>
+    <span aria-hidden="true"><b>900</b> KB</span><i></i>
     <span aria-hidden="true"><b>0</b> trackers</span><i></i>
     <span aria-hidden="true">no internet permission</span><i></i>
     <span aria-hidden="true">MIT licensed</span><i></i>
     <span aria-hidden="true">Android 8+</span><i></i>
-    <span aria-hidden="true">reproducible build</span><i></i>
-    <span aria-hidden="true">on F-Droid</span><i></i>
+    <span aria-hidden="true">breathing pause</span><i></i>
+    <span aria-hidden="true">on Komi Store</span><i></i>
   </div>
 </div>
+
+<!-- CALM -->
+<section class="section" id="calm">
+  <header class="sec-head">
+    <p class="idx">01</p>
+    <h2>A breath before the scroll.</h2>
+    <p class="sec-sub">Mark the apps that pull you in. They still open, just not on reflex.</p>
+  </header>
+
+  <div class="spec">
+    <article class="spec-row">
+      <h3>the pause</h3>
+      <div>
+        <p>Opening a distracting app shows a slow breathing circle and <code>take a breath · 5</code>. When the count ends, <code>open</code> lights up and the choice is yours. <code>back</code>, or just leaving, opens nothing. Pick 3 to 30 seconds, and let it double with every opening of the day, up to a minute.</p>
+        <div class="np" aria-hidden="true"><span class="np-t"><b>open instagram?</b> · take a breath · 3</span></div>
+      </div>
+    </article>
+    <article class="spec-row">
+      <h3>grey icons</h3>
+      <div><p>Distracting apps keep black and white icons, even with colour on, so what catches your eye isn't what hooks you.</p></div>
+    </article>
+    <article class="spec-row">
+      <h3>breathe</h3>
+      <div><p>Put <code>breathe</code> on any gesture: a minute of guided breathing, four seconds in, six out. No sound, no streaks, no score. Tap to stop.</p></div>
+    </article>
+    <article class="spec-row">
+      <h3>quiet defaults</h3>
+      <div><p>The keyboard stays down until you tap the search bar, a single match waits for you instead of opening on its own, and a tap on empty space puts the keyboard away so you see your todo list and wallpaper.</p></div>
+    </article>
+  </div>
+</section>
 
 <!-- SEARCH -->
 <section class="section" id="search">
   <header class="sec-head">
-    <p class="idx">01</p>
+    <p class="idx">02</p>
     <h2>Three letters is usually enough.</h2>
-    <p class="sec-sub">Press home and the keyboard is already up. Results narrow as you type, and the moment only one app is left it opens on its own.</p>
+    <p class="sec-sub">Tap the search bar and type. Results narrow as you type; press enter, tap one, or type its number.</p>
   </header>
 
   <div class="rank">
@@ -139,7 +170,7 @@
       <p>Every result has a number. Type it after your search and that one opens: <code>c2</code> is the second app for <code>c</code>. No reaching for the screen.</p>
       <p>Shortcuts you save with "add to home screen" show up too, below apps, and can have their own keyword.</p>
       <ul class="facts">
-        <li><span>auto-launch delay</span><span>adjustable, 100 ms default</span></li>
+        <li><span>auto-launch</span><span>off by default, can be turned on</span></li>
         <li><span>enter / go</span><span>opens the top result</span></li>
         <li><span>search bar</span><span>top or bottom</span></li>
         <li><span>work &amp; dual apps</span><span>included, labelled</span></li>
@@ -151,15 +182,11 @@
 <!-- GALLERY -->
 <section class="gallery" aria-label="screenshots">
   <div class="rail" id="rail" tabindex="0">
-    <figure class="vid"><video src="assets/demo.mp4" poster="assets/demo-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="Screen recording of MinimalSF"></video><figcaption>real recording</figcaption></figure>
-    <figure><img src="assets/shots/01_home.webp" alt="Home screen with clock, search box and todo list" loading="lazy" width="540" height="1200"><figcaption>home</figcaption></figure>
-    <figure><img src="assets/shots/02_search.webp" alt="Search results with numbered badges" loading="lazy" width="540" height="1200"><figcaption>search</figcaption></figure>
-    <figure><img src="assets/shots/03_app_menu.webp" alt="Long press menu with shortcuts and app info" loading="lazy" width="540" height="1200"><figcaption>long press</figcaption></figure>
-    <figure><img src="assets/shots/04_all_apps_grid.webp" alt="All apps as a grid" loading="lazy" width="540" height="1200"><figcaption>all apps · grid</figcaption></figure>
-    <figure><img src="assets/shots/07_all_apps_view.webp" alt="All apps view options" loading="lazy" width="540" height="1200"><figcaption>list, names, grid</figcaption></figure>
-    <figure><img src="assets/shots/06_gestures.webp" alt="Gesture settings" loading="lazy" width="540" height="1200"><figcaption>gestures</figcaption></figure>
-    <figure><img src="assets/shots/08_fonts.webp" alt="Font picker" loading="lazy" width="540" height="1200"><figcaption>fonts</figcaption></figure>
-    <figure><img src="assets/shots/05_settings.webp" alt="Settings" loading="lazy" width="540" height="1200"><figcaption>settings</figcaption></figure>
+    <figure><img src="assets/shots/01_home.webp" alt="home" loading="lazy" width="540" height="1200"><figcaption>home</figcaption></figure>
+    <figure><img src="assets/shots/02_search.webp" alt="search" loading="lazy" width="540" height="1200"><figcaption>search</figcaption></figure>
+    <figure><img src="assets/shots/03_app_menu.webp" alt="long press" loading="lazy" width="540" height="1200"><figcaption>long press</figcaption></figure>
+    <figure><img src="assets/shots/04_all_apps_grid.webp" alt="all apps · grid" loading="lazy" width="540" height="1200"><figcaption>all apps · grid</figcaption></figure>
+    <figure><img src="assets/shots/06_gestures.webp" alt="gestures" loading="lazy" width="540" height="1200"><figcaption>gestures</figcaption></figure>
   </div>
   <div class="rail-ctrl">
     <button type="button" data-dir="-1" aria-label="previous screenshots">←</button>
@@ -171,7 +198,7 @@
 <!-- FEATURES -->
 <section class="section" id="features">
   <header class="sec-head">
-    <p class="idx">02</p>
+    <p class="idx">03</p>
     <h2>Small, not empty.</h2>
     <p class="sec-sub">Everything is optional. Turn off what you don't use and the home screen is a clock and a search box.</p>
   </header>
@@ -180,19 +207,24 @@
     <article class="spec-row">
       <h3>gestures</h3>
       <div>
-        <p>Double tap, long press and four swipes on empty space. Lock the screen, pull down notifications, toggle the flashlight, open an app, call someone, run an app shortcut, open MinimalSF settings or jump straight into a specific screen of an app.</p>
+        <p>Double tap, long press and four swipes on empty space. Lock the screen, pull down notifications, toggle the flashlight, open an app, call someone, run an app shortcut, open your widgets, breathe, or jump straight into a specific screen of an app.</p>
         <div class="gestures" id="gestures">
           <div class="pad" aria-hidden="true"><span class="trace" id="trace"></span></div>
           <div class="g-list" role="list">
             <button type="button" role="listitem" data-g="double">double tap <em>lock screen</em></button>
             <button type="button" role="listitem" data-g="down">swipe down <em>notifications</em></button>
-            <button type="button" role="listitem" data-g="up">swipe up <em>all apps</em></button>
-            <button type="button" role="listitem" data-g="left">swipe left <em>an app</em></button>
+            <button type="button" role="listitem" data-g="up">swipe up <em>breathe</em></button>
+            <button type="button" role="listitem" data-g="left">swipe left <em>widgets</em></button>
             <button type="button" role="listitem" data-g="right">swipe right <em>call mom</em></button>
             <button type="button" role="listitem" data-g="long">long press <em>flashlight</em></button>
           </div>
         </div>
       </div>
+    </article>
+
+    <article class="spec-row">
+      <h3>widgets</h3>
+      <div><p>Swipe left for a quiet column of widgets, from any app. Long press one to make it taller or shorter, move it or remove it. Swipe right to go home.</p></div>
     </article>
 
     <article class="spec-row">
@@ -225,7 +257,7 @@
 
     <article class="spec-row">
       <h3>all apps</h3>
-      <div><p>A list, a list of names with no icons, or a grid of 2 to 7 columns. Optional A–Z strip to jump around. Hidden apps stay here, dimmed, one deliberate step away.</p></div>
+      <div><p>Coloured icons in a list, a list of names, or a grid of 2 to 7 columns. Slide a finger along the right edge and the letters bend away in a wave, with a bubble for the one you&#8217;re on. Hidden apps stay here, dimmed, one deliberate step away.</p></div>
     </article>
 
     <article class="spec-row">
@@ -243,7 +275,7 @@
 <!-- PRIVACY -->
 <section class="section privacy" id="privacy">
   <header class="sec-head">
-    <p class="idx">03</p>
+    <p class="idx">04</p>
     <h2>It can't phone home.<br><span class="dim">It doesn't have the permission.</span></h2>
   </header>
 
@@ -284,25 +316,6 @@
   <p class="aside">This page doesn't track you either: no cookies, no analytics, fonts served from here.</p>
 </section>
 
-<!-- EXTENDED -->
-<section class="section extended" id="extended">
-  <div class="ext-card">
-    <div>
-      <p class="idx">04 · optional</p>
-      <h2>Want more? Add it on the side.</h2>
-      <p>MinimalSF Extended is a tiny separate plugin, so the launcher itself stays small. Force stop, freeze, clear data, clear cache and open in freeform, straight from the long press menu (Shizuku or root). Plus apps' built-in shortcuts in search, and the choice of which actions sit right in the long press menu.</p>
-      <a class="btn" href="https://github.com/DHIRAJ-J-S/MinimalSF_Extended">MinimalSF Extended <span aria-hidden="true">↗</span></a>
-    </div>
-    <ul class="ext-menu" aria-hidden="true">
-      <li><span class="ei">ⓘ</span>app info</li>
-      <li><span class="ei">▭</span>open in freeform</li>
-      <li><span class="ei">◉</span>force stop</li>
-      <li><span class="ei">✱</span>freeze</li>
-      <li class="dimrow"><span class="ei">⊞</span>extended…</li>
-    </ul>
-  </div>
-</section>
-
 <!-- GET -->
 <section class="section get" id="get">
   <header class="sec-head">
@@ -312,19 +325,19 @@
   </header>
 
   <div class="dl">
-    <a class="dl-card main" href="https://f-droid.org/packages/io.github.dhiraj_j_s.minimalsf/">
+    <a class="dl-card main" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/jcherrerosl/CalmLauncher">
       <span class="dl-k">recommended</span>
-      <span class="dl-t">F-Droid</span>
-      <span class="dl-d">Built from source by F-Droid, signed with the same key as GitHub.</span>
-      <span class="dl-go" aria-hidden="true">↗</span>
-    </a>
-    <a class="dl-card" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/DHIRAJ-J-S/MinimalSF_Launcher">
-      <span class="dl-k">auto updates</span>
       <span class="dl-t">Obtainium</span>
       <span class="dl-d">Updates straight from GitHub releases.</span>
       <span class="dl-go" aria-hidden="true">↗</span>
     </a>
-    <a class="dl-card" href="https://github.com/DHIRAJ-J-S/MinimalSF_Launcher/releases/latest">
+    <a class="dl-card" href="https://github.com/jcherrerosl/CalmLauncher">
+      <span class="dl-k">auto updates</span>
+      <span class="dl-t">Komi Store</span>
+      <span class="dl-d">Search for Calm Launcher, or add the repository link.</span>
+      <span class="dl-go" aria-hidden="true">↗</span>
+    </a>
+    <a class="dl-card" href="https://github.com/jcherrerosl/CalmLauncher/releases/latest">
       <span class="dl-k">direct</span>
       <span class="dl-t">GitHub</span>
       <span class="dl-d">The APK from the latest release.</span>
@@ -334,7 +347,7 @@
 
   <div class="verify">
     <p>signing certificate · SHA-256</p>
-    <button type="button" class="hash" id="hash" title="copy">7a0811bbdde638db9419629c1310966781ad509b7c5dac79c9f517ab04d36a90</button>
+    <button type="button" class="hash" id="hash" title="copy">e15123e482aaed9939b75a3603c0edf84d92fe3bf668cda0919b9472ba0bd900</button>
     <span class="copied" id="copied" aria-live="polite"></span>
   </div>
 </section>
@@ -343,20 +356,22 @@
 <section class="section faq">
   <header class="sec-head"><p class="idx">06</p><h2>Questions.</h2></header>
   <details><summary>Does it work with work profiles and dual apps?</summary><p>Yes. They show up in search and all apps, labelled <code>· work</code> and <code>· dual</code>.</p></details>
-  <details><summary>Can I still browse my apps?</summary><p>Of course. Tap "all apps" for a list, a names-only list or a grid, with an optional A–Z strip.</p></details>
-  <details><summary>What if two apps start with the same letters?</summary><p>Nothing opens until one is left. Add a letter, type the result's number (<code>w2</code>), or press enter for the top one.</p></details>
+  <details><summary>Does it block apps?</summary><p>No. Distracting apps always open if you choose to; the pause only makes it a choice instead of a reflex. Nothing is locked, counted against you or reported anywhere.</p></details>
+  <details><summary>Can I still browse my apps?</summary><p>Of course. Tap "all apps" for a list, a names-only list or a grid, with the A–Z wave on the right edge.</p></details>
+  <details><summary>What if two apps start with the same letters?</summary><p>Type the result's number (<code>w2</code>), tap it, or press enter for the top one.</p></details>
   <details><summary>Will it drain my battery?</summary><p>No. There's nothing running in the background, no sync, no network. It's a home screen.</p></details>
   <details><summary>Why is it under 1 MB?</summary><p>No ads SDK, no analytics, no heavy UI libraries. Just the launcher.</p></details>
-  <details><summary>How do I report a bug or ask for a feature?</summary><p>Open an issue on <a href="https://github.com/DHIRAJ-J-S/MinimalSF_Launcher/issues">GitHub</a>, or ask in <a href="https://github.com/DHIRAJ-J-S/MinimalSF_Launcher/discussions">Discussions</a>.</p></details>
+  <details><summary>How do I report a bug or ask for a feature?</summary><p>Open an issue on <a href="https://github.com/jcherrerosl/CalmLauncher/issues">GitHub</a>.</p></details>
+  <details><summary>Is this MinimalSF?</summary><p>It started as MinimalSF 1.3.4 by Dhiraj J S, and keeps everything it does. Calm Launcher adds the calm features, widgets and quieter defaults, with its own name, icon and signing key. <a href="https://github.com/DHIRAJ-J-S/MinimalSF_Launcher">MinimalSF</a> is still there if you want the original.</p></details>
 </section>
 
 </main>
 
 <footer class="foot">
-  <div class="foot-big" aria-hidden="true">MinimalSF<span class="caret"></span></div>
+  <div class="foot-big" aria-hidden="true">calm<span class="caret"></span></div>
   <div class="foot-row">
-    <p>made by <a href="https://github.com/DHIRAJ-J-S">THE.404GUY</a> · MIT license</p>
-    <p><a href="https://github.com/DHIRAJ-J-S/MinimalSF_Launcher">source</a> · <a href="https://github.com/DHIRAJ-J-S/MinimalSF_Launcher/blob/main/CHANGELOG.md">changelog</a> · <a href="#top">top ↑</a></p>
+    <p>made by <a href="https://github.com/jcherrerosl">jcherrerosl</a> · based on <a href="https://github.com/DHIRAJ-J-S/MinimalSF_Launcher">MinimalSF</a> by Dhiraj J S · MIT license</p>
+    <p><a href="https://github.com/jcherrerosl/CalmLauncher">source</a> · <a href="https://github.com/jcherrerosl/CalmLauncher/blob/main/CHANGELOG.md">changelog</a> · <a href="#top">top ↑</a></p>
   </div>
 </footer>
 </body>

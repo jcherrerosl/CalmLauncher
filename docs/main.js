@@ -1,4 +1,4 @@
-// MinimalSF · site. No dependencies, no network calls.
+// Calm Launcher · site. No dependencies, no network calls.
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -6,7 +6,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // for whoever opens the console
-  console.log("%cMinimalSF%c\nno trackers here either. the source is on GitHub:\nhttps://github.com/DHIRAJ-J-S/MinimalSF_Launcher\n\n(try typing 404 in the demo)",
+  console.log("%cCalm Launcher%c\nno trackers here either. take a breath.\nthe source is on GitHub: https://github.com/jcherrerosl/CalmLauncher",
     "font: 800 28px Outfit, sans-serif; letter-spacing: -1px", "font: 12px monospace; color: #888");
 
   // ---------- nav border once scrolled ----------
@@ -60,24 +60,11 @@
     clearTimeout(timer);
     let v = q.value.trim();
     clearBtn.hidden = !v;
-    document.body.classList.toggle("egg", v === "404");
     if (!v) {
       // empty: faint placeholder rows instead of a blank box
       list.innerHTML = '<li class="hint">your apps show up here as you type</li>' +
         [62, 44, 70].map((w, i) => `<li class="skel" aria-hidden="true"><span class="ic"></span><span class="bar" style="width:${w}%"></span><span style="flex:1"></span><span class="n"></span></li>`).join("");
       list._r = null; return;
-    }
-
-    // Easter egg, same as the app: 404 is the one thing that gets a colour (the 404 ms launch delay is blue)
-    if (v === "404") {
-      list._r = null;
-      list.innerHTML = `
-        <li class="egg-row"><a href="https://github.com/DHIRAJ-J-S" target="_blank" rel="noopener">
-          <span class="ic" aria-hidden="true">4</span>
-          <span class="nm">you found <b>THE.404GUY</b>. app not found, developer found.</span>
-          <span class="n">↗</span></a></li>
-        <li class="empty">psst: there's one in the app too. play with the auto-launch delay.</li>`;
-      return;
     }
 
     // "c2": open the 2nd result for "c"
@@ -89,8 +76,8 @@
     }
 
     const r = rank(v);
+    // Like Calm Launcher by default: a single match waits for you (enter or tap opens it)
     draw(r, v.length);
-    if (r.length === 1) timer = setTimeout(() => open(r[0].a, 0), 420);
   }
 
   function draw(r, len) {

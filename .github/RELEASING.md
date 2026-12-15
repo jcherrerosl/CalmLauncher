@@ -5,7 +5,7 @@ Ordinary commits never release anything. A commit on `main` releases only when i
 ## Make a release
 
 1. In `app/build.gradle`, set `versionName` to the new version and raise `versionCode`.
-2. Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (500 characters at most). This is what F-Droid shows.
+2. Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (500 characters at most). App stores that read fastlane metadata show it as the release notes.
 3. Commit with the version first and your release notes in the body, then push:
 
 ```
