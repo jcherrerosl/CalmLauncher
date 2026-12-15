@@ -1,2 +1,2 @@
-rootProject.name = 'MinimalLauncher'
+rootProject.name = 'CalmLauncher'
 include ':app'

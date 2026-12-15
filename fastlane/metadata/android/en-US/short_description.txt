@@ -1,1 +1,1 @@
-Minimal launcher built for speed: type one letter, your app is already open.
+A calm, minimal launcher: type to launch, widgets on a swipe, and a pause before distracting apps.
