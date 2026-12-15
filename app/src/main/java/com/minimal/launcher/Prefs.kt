@@ -63,7 +63,7 @@ object Prefs {
     private fun moved(c: Context, key: String, old: String, def: Boolean) =
         p(c).getBoolean(key, ext(c).getBoolean(old, def))
 
-    fun colourIcons(c: Context) = moved(c, "colour_icons", "colour_icons", false)
+    fun colourIcons(c: Context) = moved(c, "colour_icons", "colour_icons", true)
     fun setColourIcons(c: Context, v: Boolean) { p(c).edit().putBoolean("colour_icons", v).apply() }
     fun hideEmptySearch(c: Context) = moved(c, "hide_empty_search", "hide_search", false)
     fun setHideEmptySearch(c: Context, v: Boolean) { p(c).edit().putBoolean("hide_empty_search", v).apply() }
@@ -117,8 +117,8 @@ object Prefs {
     fun showAppIcons(c: Context) = p(c).getBoolean("show_app_icons", true)
     fun setShowAppIcons(c: Context, v: Boolean) { p(c).edit().putBoolean("show_app_icons", v).apply() }
 
-    /** A-Z jump strip on the right of all apps. Off by default to keep the list clean. */
-    fun showAlphabetScrubber(c: Context) = p(c).getBoolean("show_alphabet_scrubber", false)
+    /** A-Z jump strip on the right of all apps. */
+    fun showAlphabetScrubber(c: Context) = p(c).getBoolean("show_alphabet_scrubber", true)
     fun setShowAlphabetScrubber(c: Context, v: Boolean) { p(c).edit().putBoolean("show_alphabet_scrubber", v).apply() }
 
     fun allAppsColumns(c: Context) = p(c).getInt("all_apps_grid_columns", 4)

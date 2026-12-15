@@ -74,9 +74,11 @@
             android:layout_width="match_parent" android:layout_height="match_parent"
             android:paddingHorizontal="20dp" android:paddingTop="4dp" android:clipToPadding="false" android:scrollbars="none"
             android:overScrollMode="never" />
-        <!-- All apps only: A-Z jump strip over the list's right padding -->
+        <!-- All apps only: A-Z strip on the right edge. Covers the list so its wave can be drawn over it;
+             only touches starting on the right edge are taken -->
         <com.minimal.launcher.AlphabetScrubber android:id="@+id/alphabetScrubber"
-            android:layout_width="24dp" android:layout_height="match_parent" android:layout_gravity="end"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:importantForAccessibility="no"
             android:paddingVertical="8dp" android:visibility="gone" />
     </FrameLayout>
 
