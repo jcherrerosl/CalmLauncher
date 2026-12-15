@@ -164,10 +164,12 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.versionText).text = str(R.string.minimalsf_v) + try {
             packageManager.getPackageInfo(packageName, 0).versionName
         } catch (_: PackageManager.NameNotFoundException) { "?" }
-        findViewById<View>(R.id.githubBtn).setOnClickListener {
+        val openRepo = View.OnClickListener {
             try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(REPO_URL))) }
             catch (_: Exception) { Toast.makeText(this, str(R.string.no_browser_found), Toast.LENGTH_SHORT).show() }
         }
+        findViewById<View>(R.id.githubBtn).setOnClickListener(openRepo)
+        findViewById<View>(R.id.repoText).setOnClickListener(openRepo)
     }
 
     private fun addSearchRows() {

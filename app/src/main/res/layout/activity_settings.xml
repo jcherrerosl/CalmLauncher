@@ -86,6 +86,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
+            android:paddingTop="4dp"
+            android:text="@string/by_author"
+            android:textColor="@color/grey_dim"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.04" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
             android:paddingTop="6dp"
             android:text="@string/based_on_minimalsf"
             android:textColor="@color/grey_mid"
@@ -105,6 +116,22 @@
             app:tint="@color/grey_dim"
             android:background="@drawable/ripple_borderless"
             android:contentDescription="@string/source_code_on_github"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- The repo address, also opens it -->
+        <TextView
+            android:id="@+id/repoText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:text="@string/repo_address"
+            android:textColor="@color/grey_mid"
+            android:textSize="10sp"
+            android:fontFamily="monospace"
+            android:background="@drawable/ripple_borderless"
             android:clickable="true"
             android:focusable="true" />
 

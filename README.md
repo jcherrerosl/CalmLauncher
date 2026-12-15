@@ -1,5 +1,7 @@
 <h1><img src="assets/icon.png" width="50" align="absmiddle" alt="icon">&nbsp;Calm Launcher</h1>
 
+by [jcherrerosl](https://github.com/jcherrerosl) · [github.com/jcherrerosl/CalmLauncher](https://github.com/jcherrerosl/CalmLauncher)
+
 **Less stimulus, more calm.** A minimal, black & white Android home screen that helps you pick up
 your phone on purpose, not out of habit.
 

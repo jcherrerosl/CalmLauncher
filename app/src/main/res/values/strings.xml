@@ -256,4 +256,6 @@
     <string name="grey_distracting_icons">grey icons for distracting apps</string>
     <string name="calm_note">distracting apps show a breathing pause before they open, so opening one is a choice, not a reflex. with \"longer each time today\" the pause doubles with every opening, up to a minute.\n\nlong press any app to mark it. put \"breathe\" on a gesture in settings → gestures.</string>
     <string name="based_on_minimalsf">based on MinimalSF by Dhiraj J S</string>
+    <string name="by_author" translatable="false">by jcherrerosl</string>
+    <string name="repo_address" translatable="false">github.com/jcherrerosl/CalmLauncher</string>
 </resources>
